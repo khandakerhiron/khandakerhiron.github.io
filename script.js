@@ -65,7 +65,10 @@
   const nextBtn = document.getElementById('galleryNext');
 
   if (galleryStrip && prevBtn && nextBtn) {
-    const scrollStep = () => (galleryStrip.clientWidth + 16) / 2;
+    const scrollStep = () => {
+      const firstCard = galleryStrip.querySelector('.photo-outline-item');
+      return firstCard ? firstCard.offsetWidth + 14 : galleryStrip.clientWidth * 0.8;
+    };
     prevBtn.addEventListener('click', () => {
       galleryStrip.scrollBy({ left: -scrollStep(), behavior: 'smooth' });
     });
